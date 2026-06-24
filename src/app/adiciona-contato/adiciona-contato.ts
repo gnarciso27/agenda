@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
+import { Injectable } from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 
 @Component({
@@ -10,9 +11,9 @@ import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/
 })
 
 export class AdicionaContato{
-
-  contatos: Contato[] = [];
   
+  constructor(private agendaService: AgendaService){
+  }
   formulario = new FormGroup({
     nome: new FormControl('', Validators.required),
     telefone: new FormControl('', Validators.required),
@@ -30,8 +31,13 @@ export class AdicionaContato{
       new Date(this.formulario.value.niver!),
       this.formulario.value.tipo!
     )
-    this.contatos.push(contato);
-    console.log(this.contatos);
+    const adicionou = this.agendaService.adicionar(contato);
+    if(adicionou) {
+      console.log("sucesso!");
+    }else{
+      console.log("ja existe pae");
+    }
+    console.log(this.agendaService.obterTodos());
     this.formulario.reset();
   }
 }
@@ -50,5 +56,39 @@ export class Contato {
     this.email = em;
     this.niver = ni;
     this.tipo = ti;
+  }
+}
+
+@Injectable({
+  providedIn: 'root' 
+})
+export class AgendaService {
+  
+  private contatos: Contato[] = [];
+  
+  existe(c: Contato): boolean{
+    return this.contatos.find(contato => contato.email === c.email) !== undefined;
+  
+  }
+  
+  adicionar(c: Contato): boolean {
+    if (this.existe(c)){
+      return false;
+    }
+    this.contatos.push(c);
+    return true;
+  }
+  
+  remover(c: Contato): boolean{
+    const indice = this.contatos.indexOf(c);
+
+    if (indice  !== -1){
+      this.contatos.splice(indice, 1);
+      return true;
+    }
+    return false;
+  }
+  obterTodos(): Contato[]{
+    return this.contatos;
   }
 }
