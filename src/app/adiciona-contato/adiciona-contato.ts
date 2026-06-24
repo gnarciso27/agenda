@@ -2,10 +2,11 @@ import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { Injectable } from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import { Cabecalho } from "../cabecalho/cabecalho";
 
 @Component({
   selector: 'app-adiciona-contato',
-  imports: [ReactiveFormsModule, DatePipe],
+  imports: [ReactiveFormsModule, DatePipe, Cabecalho],
   templateUrl: './adiciona-contato.html',
   styleUrl: './adiciona-contato.css',
 })
@@ -45,6 +46,9 @@ export class AdicionaContato{
     console.log(this.agendaService.obterTodos());
     this.formulario.reset();
   }
+  removerContato(contato: Contato) {
+      this.agendaService.remover(contato);
+}
 }
 
 
@@ -67,6 +71,8 @@ export class Contato {
 @Injectable({
   providedIn: 'root' 
 })
+
+
 export class AgendaService {
   
   private contatos: Contato[] = [];

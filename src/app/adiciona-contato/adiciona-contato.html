@@ -1,69 +1,71 @@
 <div class="container mt-4">
-     <div class="w-50 mx-auto">
+    <div class="w-50 mx-auto">
 
-         
-         <form class="mb-5" [formGroup]="formulario" (ngSubmit)="adicionarContato()">
-             
-             <div class="mb-3">
-                 <label>Nome:</label>
-                </div>
+
+        <form class="mb-5" [formGroup]="formulario" (ngSubmit)="adicionarContato()">
+
+            <div class="mb-3">
+                <label>Nome:</label>
+            </div>
             <input class="form-control" type="text" formControlName="nome">
-            
+
             <div class="mb-3">
                 <label>Telefone:</label>
-                <input  class="form-control" type="text" formControlName="telefone">
+                <input class="form-control" type="text" formControlName="telefone">
             </div>
-            
+
             <div class="mb-3">
-            <label>Email:</label>
-            <input class="form-control" type="email" formControlName="email">
-        </div>
-        
-        <div class="mb-3">
-            <label>Aniversário:</label>
-            <input class="form-control" type="date" formControlName="niver">
-        </div>
-        
-        <div class="mb-3">
-            <label>Tipo:</label>
-            <select class="form-select" formControlName="tipo">
-                <option value="">Selecione</option>
-                <option value="Pessoal">Pessoal</option>
-                <option value="Trabalho">Trabalho</option>
-                <option value="Família">Família</option>
-            </select>
-        </div>
-        
-        <button type="submit" [disabled]="formulario.invalid">
-            Adicionar
-        </button>
-        
-    </form>
-    
-    
-    
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>Telefone</th>
-                <th>Email</th>
-                <th>Aniversário</th>
-                <th>Tipo</th>
-            </tr>
-        </thead>
-        
-        <tbody>
-            @for (contato of contatos; track contato) {
+                <label>Email:</label>
+                <input class="form-control" type="email" formControlName="email">
+            </div>
+
+            <div class="mb-3">
+                <label>Aniversário:</label>
+                <input class="form-control" type="date" formControlName="niver">
+            </div>
+
+            <div class="mb-3">
+                <label>Tipo:</label>
+                <select class="form-select" formControlName="tipo">
+                    <option value="">Selecione</option>
+                    <option value="Pessoal">Pessoal</option>
+                    <option value="Trabalho">Trabalho</option>
+                    <option value="Família">Família</option>
+                </select>
+            </div>
+
+            <button type="submit" [disabled]="formulario.invalid">
+                Adicionar
+            </button>
+
+        </form>
+
+
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                    <th>Email</th>
+                    <th>Aniversário</th>
+                    <th>Tipo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (contato of contatos; track contato) {
                 <tr>
                     <td>{{ contato.nome }}</td>
                     <td>{{ contato.telefone }}</td>
                     <td>{{ contato.email }}</td>
                     <td>{{ contato.niver | date:'dd/MM/yyyy' }}</td>
                     <td>{{ contato.tipo }}</td>
+                    <button type="button" (click)="removerContato(contato)">Remover</button>
                 </tr>
-            }
-        </tbody>
-    </table>
-</div>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>
