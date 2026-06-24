@@ -14,6 +14,11 @@ export class AdicionaContato{
   
   constructor(private agendaService: AgendaService){
   }
+
+  get contatos() {
+    return this.agendaService.obterTodos();
+  } 
+
   formulario = new FormGroup({
     nome: new FormControl('', Validators.required),
     telefone: new FormControl('', Validators.required),
@@ -33,9 +38,9 @@ export class AdicionaContato{
     )
     const adicionou = this.agendaService.adicionar(contato);
     if(adicionou) {
-      console.log("sucesso!");
+      alert("sucesso!");
     }else{
-      console.log("ja existe pae");
+      alert("ja existe pae");
     }
     console.log(this.agendaService.obterTodos());
     this.formulario.reset();

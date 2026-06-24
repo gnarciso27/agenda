@@ -54,7 +54,7 @@
         </thead>
         
         <tbody>
-            @for (contato of agendaService.obterTodos(); track contato.email) {
+            @for (contato of contatos; track contato) {
                 <tr>
                     <td>{{ contato.nome }}</td>
                     <td>{{ contato.telefone }}</td>
